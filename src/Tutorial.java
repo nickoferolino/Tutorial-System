@@ -20,6 +20,8 @@ public class Tutorial {
         this.intro = intro;
         this.content = content;
         this.example = example;
+        this.isCompleted = false;
+        
     }
 	
     public boolean isCompleted() {
@@ -68,10 +70,12 @@ public class Tutorial {
     }
     
     public void showAllInfo(){
+    	System.out.println("ID: " + this.id);
     	System.out.println("Title: " + getTitleName());
     	System.out.println("Introduction: " + getIntro());
     	System.out.println("Contents: " + getContent());
-    	System.out.println("Example: " + getExample());
+    	System.out.println(getExample());
+//    	System.out.println("Status: " + (isCompleted ? "COMPLETED" : "NOT COMPLETED"));
     }
 
 }

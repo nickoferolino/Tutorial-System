@@ -1,7 +1,7 @@
 public class TutorialService {
 
 	
-	// Ask as the brain or the logic 
+	// Act as the brain or the logic 
     private TutorialManager tutorialManager;
 
     public TutorialService(TutorialManager tutorialManager) {
@@ -13,10 +13,17 @@ public class TutorialService {
         tutorialManager.addTutorial(tutorial);
     }
 
-    public void displayAllTutorials() {
+    public void showAllTutorials(){
         for (Tutorial t : tutorialManager.getList()) {
-            t.showAllInfo();
-            System.out.println("-------------------");
+            String status = t.isCompleted() ? "[DONE]" : "[ ]";
+            System.out.println(t.getId() + ". " + t.getTitleName() + " " + status);
         }
+    }
+    
+    public void showTutorial(int index)
+    {
+    	tutorialManager.getById(index).showAllInfo();
+    	tutorialManager.markAsCompleted(index);
+//    	System.out.print(tutorialManager.getById(index).isCompleted());
     }
 }

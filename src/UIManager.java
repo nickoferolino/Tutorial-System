@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-//Responsible for Input and Ouput only but not directly editing any data
+//Responsible for Input and Output only but not directly editing any data
 public class UIManager {
 
     private Scanner scanner = new Scanner(System.in);
@@ -19,9 +19,10 @@ public class UIManager {
         do {
         	showMainOptions();
             choice = scanner.nextInt();
-
+            
             switch (choice) {
                 case 1:
+                	
                     tutorialMenu();
                
                     break;
@@ -50,6 +51,11 @@ public class UIManager {
     }
 
     
+    public void clearConsole() {
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
+    }
     
     public void showMainOptions() {
         System.out.println("\n--- Menu Options ---");
@@ -62,23 +68,38 @@ public class UIManager {
         System.out.print("Select an option: ");
     }
     
-    public void tutorialMenu(){
-    	int choice;
+    public void tutorialMenu() {
+        int choice;
 
         do {
             showTutorialOptions();
             choice = scanner.nextInt();
+            scanner.nextLine(); // clear buffer
 
-            if (choice == 1) {
-                tutorialService.displayAllTutorials();
+            if (choice != 0) {
+                tutorialService.showTutorial(choice);
+                
+                pause();
             }
 
         } while (choice != 0);
-    	
     }
+    
+    
+    public void pause() {
+        System.out.println("\nPress Enter to continue...");
+        scanner.nextLine();
+    }
+    
+    
+    
+    
+    
+    
     public void showTutorialOptions(){
     	System.out.println("\n--- Tutorial Options ---");
-        System.out.println("1. View Tutorials");
+//      System.out.println("1. View Tutorials");
+    	tutorialService.showAllTutorials();
         System.out.println("0. Back to Main Menu");
         System.out.print("Select an option: ");
     	

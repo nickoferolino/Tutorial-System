@@ -24,6 +24,28 @@ public class TutorialManager {
     public List<Tutorial> getList(){
     	return tutorialList;
     }
+    
+    public boolean markAsCompleted(int id){
+    	Tutorial tutorial = getById(id);
+    	
+        if (tutorial != null) {
+        	tutorial.setCompleted(true);
+            return true;
+        }
+        
+        return false;
+            
+    }
+    
+    public Tutorial getById(int id) {
+        for (Tutorial t : tutorialList) {
+            if (t.getId() == id) {
+            	
+                return t;
+            }
+        }
+        return null;
+    }
 
 
 

@@ -18,6 +18,11 @@ public class Main {
 		tutorialService.addTutorial("What is Polymorphysm" , "Object Oriented Programming", "Lorem Ipsum", "Example: Lorem Ipsum");
 		tutorialService.addTutorial("What is Refractor" , "Object Oriented Programming", "Lorem Ipsum", "Example: Lorem Ipsum");
 		
+		
+		
+		
+
+		
 		uiManager.start();
 	}
 
