@@ -6,12 +6,14 @@ public class Main {
 		//
 		TutorialManager tutorialManager = new TutorialManager();
 		TutorialService tutorialService = new TutorialService(tutorialManager);
-
+		
 		KnowledgeCheckerManager kCManager = new KnowledgeCheckerManager();
-		KnowledgeCheckerService kCService = new KnowledgeCheckerService(
-				kCManager);
+		KnowledgeCheckerService kCService = new KnowledgeCheckerService(kCManager);
+		
+		ProfileManager profileManager = new ProfileManager();
+		ProfileService profileService= new ProfileService(profileManager);
 
-		UIManager uiManager = new UIManager(tutorialService, kCService);
+		UIManager uiManager = new UIManager(tutorialService, kCService, profileService);
 
 		// Tutorial Initializationism :D
 
@@ -61,16 +63,16 @@ public class Main {
 		// OOP Topic
 		kCService.addKnowledgeChecker(
 				"What is OOP",
-				"What keyword is used to create an object?\n\nCar car = new _____();",
+				"What keyword is used to create an object?\n\nCar car = new _____();\n",
 				"Car");
 
 		kCService.addKnowledgeChecker("What is OOP",
-				"What keyword is used to define a class?\n\n_____ Car { }",
+				"What keyword is used to define a class?\n\n_____ Car { \n public void drive(){\n System.out.print(\"Car is Driving\" }\n",
 				"class");
 
 		kCService.addKnowledgeChecker(
 				"What is OOP",
-				"Fill the missing method call:\n\nCar c = new Car();\nc._____();",
+				"Fill the missing method call:\n\nCar c = new Car();\nc._____();\n",
 				"drive");
 
 		// Abstraction

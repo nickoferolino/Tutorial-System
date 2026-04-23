@@ -7,9 +7,12 @@ public class UIManager {
     
     private TutorialService tutorialService;
     private KnowledgeCheckerService kCService;
-    public UIManager(TutorialService tutorialService, KnowledgeCheckerService kCService) {
+    private ProfileService profileService;
+    
+    public UIManager(TutorialService tutorialService, KnowledgeCheckerService kCService, ProfileService profileService) {
         this.tutorialService = tutorialService;
         this.kCService = kCService;
+        this.profileService = profileService;
     }
     	
     
@@ -19,7 +22,7 @@ public class UIManager {
 
         do {
         	showMainOptions();
-            choice = scanner.nextInt();
+            choice = getIntInput(0,5);
             
             switch (choice) {
                 case 1:
@@ -53,9 +56,32 @@ public class UIManager {
 
     
     // Main Options and extra features
+    
+    
+
+    
     public void pause() {
         System.out.println("\nPress Enter to continue...");
         scanner.nextLine();
+    }
+    // Input checker, make sure user only inputs number
+    public int getIntInput(int min, int max) {
+        int input;
+
+        while (true) {
+            while (!scanner.hasNextInt()) {
+                System.out.print("Invalid input. Enter a number: ");
+                scanner.next();
+            }
+
+            input = scanner.nextInt();
+
+            if (input >= min && input <= max) {
+                return input;
+            } else {
+                System.out.print("Please enter a number between " + min + " and " + max + ": ");
+            }
+        }
     }
     
     public void clearConsole() {
@@ -82,7 +108,8 @@ public class UIManager {
 
         do {
             showTutorialOptions();
-            choice = scanner.nextInt();
+            choice = getIntInput(0,6);
+            //choice only between 1-6
             scanner.nextLine(); // clear buffer
 
             if (choice != 0) {
@@ -113,10 +140,41 @@ public class UIManager {
 
         do {
             showKnowledgeOption();
-            choice = scanner.nextInt();
+            choice = getIntInput(0,6);
 
-            if (choice == 1) {
-                //Do something
+            if (choice != 0) {
+            	if(choice == 1){
+            		System.out.println("---Object Oriented Programming---");
+            		System.out.println("Reminder: Java is Key Sensitive, Watchout your caps. \n");
+            		kCService.showAllKnowledgeChecker(choice);
+            		
+            	}
+            	if(choice ==2){
+            		System.out.println("---Abstraction---");
+            		System.out.println("Reminder: Java is Key Sensitive, Watchout your caps. \n");
+            		kCService.showAllKnowledgeChecker(choice);
+            	}
+            	if(choice ==3){
+            		System.out.println("---Encapsulation---");
+            		System.out.println("Reminder: Java is Key Sensitive, Watchout your caps. \n");
+            		kCService.showAllKnowledgeChecker(choice);
+            	}
+            	if(choice ==4){
+            		System.out.println("---Inheritance---");
+            		System.out.println("Reminder: Java is Key Sensitive, Watchout your caps. \n");
+            		kCService.showAllKnowledgeChecker(choice);
+            	}
+            	if(choice ==5){
+            		System.out.println("---Polymorphism---");
+            		System.out.println("Reminder: Java is Key Sensitive, Watchout your caps. \n");
+            		kCService.showAllKnowledgeChecker(choice);
+            	}
+            	if(choice ==6){
+            		System.out.println("---Refactor---");
+            		System.out.println("Reminder: Java is Key Sensitive, Watchout your caps. \n");
+            		kCService.showAllKnowledgeChecker(choice);
+            	}
+            	
             }
 
         } while (choice != 0);
@@ -124,7 +182,12 @@ public class UIManager {
     }
     public void showKnowledgeOption(){
     	System.out.println("\n--- Knowledge Checker ---");
-        System.out.println("1. Test Your Self");
+    	System.out.println("1. Object Oriented Programming");
+    	System.out.println("2. Abstraction");
+    	System.out.println("3. Encapsulation");
+    	System.out.println("4. Inheritance");
+    	System.out.println("5. Polymorphism");
+    	System.out.println("6. Refactor");
         System.out.println("0. Back to Main Menu");
         System.out.print("Select an option: ");
     }

@@ -10,6 +10,7 @@ public class TutorialManager {
 
     public void addTutorial(Tutorial tutorial) {
         tutorialList.add(tutorial);
+        System.out.println("Loading data from tutorial... " + "ID: "+ tutorial.getId() + " " + tutorial.getTitleName());
     }
 
     public void removeTutorial(int id) {

@@ -1,7 +1,7 @@
 
 public class KnowledgeChecker {
 	
-	private int counter;
+	private static int idCounter = 0;
 	private int id;
 	private String titleName;
 	private String question;
@@ -11,7 +11,7 @@ public class KnowledgeChecker {
 	
 	public KnowledgeChecker(String titleName, String question, String answer) {
 		
-		this.id = counter++;
+		this.id = ++idCounter;
 		this.titleName = titleName;
 		this.question = question;
 		this.answer = answer;
@@ -46,6 +46,15 @@ public class KnowledgeChecker {
 	public int getID()
 	{
 		return this.id;
+	}
+	public void showAllDetails()
+	{
+		System.out.println("ID: " + id);
+		System.out.println("Topic: " + this.titleName);
+		System.out.println("Question: \n" + this.question);
+		System.out.println("Answer: " + this.answer);
+		System.out.println("User answer is correct?"  + this.isCorrect);
+		
 	}
 
 

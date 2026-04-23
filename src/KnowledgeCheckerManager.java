@@ -12,7 +12,7 @@ public class KnowledgeCheckerManager {
 	public void addKnowledgeChecker(KnowledgeChecker knowledgeChecker){
 		knowledgeCheckerList.add(knowledgeChecker);
 		
-		System.out.println("Added: " + "ID: "+ knowledgeChecker.getID() + " " + knowledgeChecker.getTitleName());
+		System.out.println("Loading data from Knowledge Checker... " + "ID: "+ knowledgeChecker.getID() + " " + knowledgeChecker.getTitleName());
 		
 	}
 	
