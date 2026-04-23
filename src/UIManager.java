@@ -6,9 +6,10 @@ public class UIManager {
     private Scanner scanner = new Scanner(System.in);
     
     private TutorialService tutorialService;
-
-    public UIManager(TutorialService tutorialService) {
+    private KnowledgeCheckerService kCService;
+    public UIManager(TutorialService tutorialService, KnowledgeCheckerService kCService) {
         this.tutorialService = tutorialService;
+        this.kCService = kCService;
     }
     	
     
@@ -51,6 +52,12 @@ public class UIManager {
     }
 
     
+    // Main Options and extra features
+    public void pause() {
+        System.out.println("\nPress Enter to continue...");
+        scanner.nextLine();
+    }
+    
     public void clearConsole() {
         for (int i = 0; i < 50; i++) {
             System.out.println();
@@ -68,6 +75,8 @@ public class UIManager {
         System.out.print("Select an option: ");
     }
     
+    
+    // Tutorial Menu and stuff related to it
     public void tutorialMenu() {
         int choice;
 
@@ -86,16 +95,7 @@ public class UIManager {
     }
     
     
-    public void pause() {
-        System.out.println("\nPress Enter to continue...");
-        scanner.nextLine();
-    }
-    
-    
-    
-    
-    
-    
+
     public void showTutorialOptions(){
     	System.out.println("\n--- Tutorial Options ---");
 //      System.out.println("1. View Tutorials");
@@ -107,6 +107,7 @@ public class UIManager {
     }
     
     
+    // Knowledge Checker UI
     public void knowledgeMenu(){
     	int choice;
 
@@ -128,6 +129,8 @@ public class UIManager {
         System.out.print("Select an option: ");
     }
     
+    
+    // Profile UI
     public void profileMenu(){
     	int choice;
 
@@ -149,6 +152,8 @@ public class UIManager {
         System.out.print("Select an option: ");
     	
     }
+    
+    // References UI
     
     public void referencesMenu(){
     	int choice;
@@ -172,6 +177,8 @@ public class UIManager {
         System.out.print("Select an option: ");
     }
     
+    
+    // About UI :P
     public void aboutMenu(){
     	int choice;
 
