@@ -91,6 +91,7 @@ public class UIManager {
     }
     
     public void showMainOptions() {
+//    	System.out.println("Welcome " + profileService.showUser(0));
         System.out.println("\n--- Menu Options ---");
         System.out.println("1. Tutorials");
         System.out.println("2. Knowledge Checker");
@@ -202,7 +203,7 @@ public class UIManager {
             choice = scanner.nextInt();
 
             if (choice == 1) {
-            	//Do something
+            	profileService.showUserDetails(0);
             }
 
         } while (choice != 0);

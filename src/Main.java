@@ -14,7 +14,11 @@ public class Main {
 		ProfileService profileService= new ProfileService(profileManager);
 
 		UIManager uiManager = new UIManager(tutorialService, kCService, profileService);
-
+		
+		
+		
+		profileService.createUser("Nicko", "Junior Programmer");
+		
 		// Tutorial Initializationism :D
 
 		tutorialService

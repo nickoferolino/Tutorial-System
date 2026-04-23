@@ -9,9 +9,18 @@ public class ProfileService {
 	}
 	
 	
-	public void createUser(String userName){
-		Profile profile = new Profile(userName);
+	public void createUser(String userName, String aboutMe){
+		Profile profile = new Profile(userName, aboutMe);
 		profileManager.addUser(profile);
+	}
+	
+	public void showUserDetails(int i){
+		for(Profile profile : profileManager.getUserList()){
+			profile.showAllDetails();
+			
+		}
+		
+		
 	}
 
 }
