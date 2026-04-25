@@ -8,11 +8,14 @@ public class UIManager {
     private TutorialService tutorialService;
     private KnowledgeCheckerService kCService;
     private ProfileService profileService;
-    
-    public UIManager(TutorialService tutorialService, KnowledgeCheckerService kCService, ProfileService profileService) {
+    private ReferenceService refService;
+    private AboutService aboutService;
+    public UIManager(TutorialService tutorialService, KnowledgeCheckerService kCService, ProfileService profileService, ReferenceService refService, AboutService aboutService) {
         this.tutorialService = tutorialService;
         this.kCService = kCService;
         this.profileService = profileService;
+        this.refService = refService;
+        this.aboutService = aboutService;
     }
     	
     
@@ -200,7 +203,7 @@ public class UIManager {
 
         do {
             showProfileOption();
-            choice = scanner.nextInt();
+            choice = getIntInput(0,1);
 
             if (choice == 1) {
             	profileService.showUserDetails(0);
@@ -224,10 +227,10 @@ public class UIManager {
 
         do {
             showReferencesOption();
-            choice = scanner.nextInt();
+            choice = getIntInput(0,1);
 
             if (choice == 1) {
-            	//Do something
+            	refService.showAllReference();
             }
 
         } while (choice != 0);
@@ -248,10 +251,10 @@ public class UIManager {
 
         do {
             showAboutOption();
-            choice = scanner.nextInt();
+            choice = getIntInput(0,1);
 
             if (choice == 1) {
-            	//Do something
+            	aboutService.showAllAbout();
             }
 
         } while (choice != 0);

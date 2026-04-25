@@ -1,0 +1,38 @@
+
+public class Reference {
+	
+	private String refName;
+	private String title;
+	private String url;
+	
+	
+	
+	public Reference(String refName, String title, String url){
+		this.refName = refName;
+		this.title = title;
+		this.url = url;
+	}
+	
+	public void setRefName(String refName){
+		this.refName = refName;
+	}
+	
+	public String getRefName(){
+		return this.refName;
+	}
+	
+	
+	public void showAllDetails(){
+		System.out.println("Website: " + this.refName);
+		System.out.println("Title: " + this.title);
+		System.out.println("Link: " + this.url);
+		
+	}
+	
+	
+	
+	
+	
+	
+
+}

@@ -2,7 +2,7 @@ public class Main {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
-
+		
 		//
 		TutorialManager tutorialManager = new TutorialManager();
 		TutorialService tutorialService = new TutorialService(tutorialManager);
@@ -12,15 +12,22 @@ public class Main {
 		
 		ProfileManager profileManager = new ProfileManager();
 		ProfileService profileService= new ProfileService(profileManager);
+		
+		ReferenceManager refManager = new ReferenceManager();
+		ReferenceService refService = new ReferenceService(refManager);
 
-		UIManager uiManager = new UIManager(tutorialService, kCService, profileService);
+		AboutManager aboutManager = new AboutManager();
+		AboutService aboutService = new AboutService(aboutManager);
+		
+		
+		UIManager uiManager = new UIManager(tutorialService, kCService, profileService, refService, aboutService);
 		
 		
 		
 		profileService.createUser("Nicko", "Junior Programmer");
 		
 		// Tutorial Initializationism :D
-
+		// 
 		tutorialService
 				.addTutorial(
 						"What is OOP",
@@ -128,6 +135,16 @@ public class Main {
 
 		kCService.addKnowledgeChecker("What is Refactor",
 				"What is one goal of refactoring?", "clean code");
+		
+		
+		refService.addReference("W3School","Learn Java", "w3school.com");
+		refService.addReference("Youtube","What is OOP", "Youtube.com");
+		refService.addReference("ChatGPT", "Prompt: What is OOP", "openai.com");
+		
+		
+		aboutService.addAbout("This is console program was made to teach user basic fundamentals about Object Oriented Programming");
+		aboutService.addAbout("For my Final Project");
+		
 
 		uiManager.start();
 
