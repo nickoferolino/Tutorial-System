@@ -22,7 +22,7 @@ public class TutorialService {
     
     public void showTutorial(int index)
     {
-    	tutorialManager.getById(index).showAllInfo();
+    	tutorialManager.getByID(index).showAllInfo();
     	tutorialManager.markAsCompleted(index);
 //    	System.out.print(tutorialManager.getById(index).isCompleted());
     }

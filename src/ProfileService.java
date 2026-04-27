@@ -15,7 +15,7 @@ public class ProfileService {
 	}
 	
 	public void showUserDetails(int i){
-		for(Profile profile : profileManager.getUserList()){
+		for(Profile profile : profileManager.getList()){
 			profile.showAllDetails();
 			
 		}

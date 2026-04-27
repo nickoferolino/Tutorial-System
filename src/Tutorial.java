@@ -1,4 +1,4 @@
-public class Tutorial {
+public class Tutorial implements Identifiable {
 
 	
 	
@@ -10,9 +10,7 @@ public class Tutorial {
     private String example;
     private boolean isCompleted;
 
-    
-    
-    
+
     
 	public Tutorial(String titleName, String intro, String content, String example) {
         this.id = ++idCounter; // Assign a unique ID
@@ -77,5 +75,11 @@ public class Tutorial {
     	System.out.println(getExample());
 //    	System.out.println("Status: " + (isCompleted ? "COMPLETED" : "NOT COMPLETED"));
     }
+
+	@Override
+	public int getID() {
+		// TODO Auto-generated method stub
+		return this.id;
+	}
 
 }

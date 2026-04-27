@@ -1,8 +1,8 @@
 
 
-public class Profile {
+public class Profile implements Identifiable{
 
-	private int idCounter;
+	private static int idCounter;
 	private int uniqueId;
 	private String userName;
 	private String aboutMe;
@@ -31,6 +31,13 @@ public class Profile {
 		System.out.println("Username: " + this.userName);
 		System.out.println("About Me: " + this.aboutMe);
 		
+	}
+
+
+	@Override
+	public int getID() {
+		// TODO Auto-generated method stub
+		return this.uniqueId;
 	}
 	
 	

@@ -9,7 +9,7 @@ public class AboutService {
 	
 	public void addAbout(String content){
 		About about = new About(content);
-		aboutManager.addAbout(about);
+		aboutManager.addA(about);
 		
 	}
 	

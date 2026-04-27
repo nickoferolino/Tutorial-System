@@ -1,6 +1,8 @@
 
-public class Reference {
+public class Reference implements Identifiable{
 	
+	private static int idCounter;
+	private int id;
 	private String refName;
 	private String title;
 	private String url;
@@ -11,6 +13,7 @@ public class Reference {
 		this.refName = refName;
 		this.title = title;
 		this.url = url;
+		this.id = ++idCounter;
 	}
 	
 	public void setRefName(String refName){
@@ -27,6 +30,12 @@ public class Reference {
 		System.out.println("Title: " + this.title);
 		System.out.println("Link: " + this.url);
 		
+	}
+
+	@Override
+	public int getID() {
+		// TODO Auto-generated method stub
+		return this.id;
 	}
 	
 	

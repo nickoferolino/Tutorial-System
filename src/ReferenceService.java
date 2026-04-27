@@ -14,9 +14,6 @@ public class ReferenceService {
 		Reference reference = new Reference(refName, title, url);
 		refManager.addReference(reference);
 		
-		
-
-		
 	}
 	
 	public void showAllReference(){
@@ -25,6 +22,10 @@ public class ReferenceService {
 		}
 		
 	}
+
+
+	
+
 	
 	
 	

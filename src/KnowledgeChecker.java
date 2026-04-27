@@ -1,5 +1,5 @@
 
-public class KnowledgeChecker {
+public class KnowledgeChecker implements Identifiable{
 	
 	private static int idCounter = 0;
 	private int id;
